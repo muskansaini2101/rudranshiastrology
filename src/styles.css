@@ -1,0 +1,278 @@
+@import "tailwindcss" source("../");
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+  /* Brand */
+  --orange: #F39C12;        /* primary brand highlight & main CTA */
+  --orange-bright: #FF9900; /* vivid accent / hover */
+  --red: #E74C3C;           /* secondary CTA / discount badges */
+
+  /* Surfaces */
+  --white: #FFFFFF;
+  --grey-bg: #F9F9F9;
+
+  /* Text */
+  --heading: #1A1A1A;       /* primary headings, hero text */
+  --charcoal: #222222;
+  --body: #555555;          /* standard body copy */
+  --body-light: #666666;
+
+  --border: #ECECEC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--white);
+  font-family: 'Roboto', 'Montserrat', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--body);
+  line-height: 1.65;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+.font-poppins { font-family: 'Poppins', 'Montserrat', sans-serif; }
+.font-inter   { font-family: 'Inter', 'Montserrat', sans-serif; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  color: var(--heading);
+  line-height: 1.2;
+}
+
+.section-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--orange);
+}
+
+/* Orange gradient text accent */
+.text-orange-gradient {
+  background: linear-gradient(120deg, #FF9900 0%, #F39C12 60%, #E67E22 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(243,156,18,0.28);
+}
+.btn-primary:hover {
+  background: var(--orange-bright);
+  box-shadow: 0 10px 26px rgba(255,153,0,0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 1.6px solid rgba(255,255,255,0.6);
+}
+.btn-secondary:hover {
+  background: #fff;
+  color: var(--heading);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--heading);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: #fff7ec;
+}
+
+/* ── Brand wordmark (golden + deep saffron) ─────────────────── */
+.brand-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(120deg, #E67E22 0%, #F39C12 40%, #FFC04D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.brand-sub {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #B9601A;
+}
+/* plain logo mark — no background plate */
+.logo-badge {
+  background: transparent;
+  border: none;
+}
+
+/* ── Section divider ────────────────────────────────────────── */
+.divider {
+  width: 70px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--orange-bright));
+  margin: 1rem auto 0;
+}
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+  border-color: rgba(243,156,18,0.5);
+}
+
+.icon-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFF3E0, #FFE2B8);
+  color: var(--orange);
+}
+
+/* value badge */
+.badge-discount {
+  background: linear-gradient(120deg, #F39C12, #FF9900);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.combo-card {
+  border: 2px solid var(--orange);
+  box-shadow: 0 12px 36px rgba(243,156,18,0.14);
+}
+
+/* ── Forms ──────────────────────────────────────────────────── */
+.form-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--charcoal);
+  display: block;
+  margin-bottom: 6px;
+}
+.form-input {
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 15px;
+  color: var(--charcoal);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(243,156,18,0.15);
+}
+.form-input::placeholder { color: #aaa; }
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(15,11,6,0.92) 0%, rgba(20,14,8,0.78) 45%, rgba(20,14,8,0.45) 100%);
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.zodiac-ring { animation: spin-slow 90s linear infinite; }
+
+/* price strike */
+.price-original {
+  text-decoration: line-through;
+  color: #b0b0b0;
+}
+
+/* nav */
+.nav-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--charcoal);
+  transition: color 0.2s;
+}
+.nav-link:hover { color: var(--orange); }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--grey-bg); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.7s ease both; }
+
+/* testimonial quote mark */
+.quote-mark {
+  font-family: 'Poppins', serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--orange);
+  opacity: 0.35;
+}
